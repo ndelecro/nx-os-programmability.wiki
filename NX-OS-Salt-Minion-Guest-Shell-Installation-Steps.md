@@ -31,6 +31,39 @@ Kill any salt-minion processes running. Start the minion:
 ```
 chvrf management salt-minion -d
 ```
+Take a note of the key in the output of this command:
+```
+salt-call --local key.finger
+```
+On the Salt Master, the key request from the switch should now appear:
+```
+salt-key -F master
+```
+Make sure that the key is right, and accept it:
+```
+salt-key -a <switch hostname>
+```
+Verify that the switch minion can now be controlled by the master. For example:
+```
+# salt 93180-EX-2 test.ping
+93180-EX-2:
+    True
+#
+
+# salt 93180-EX-2 nxos.show 'show version'
+93180-EX-2:
+    - Cisco Nexus Operating System (NX-OS) Software
+      TAC support: http://www.cisco.com/tac
+      Copyright (C) 2002-2018, Cisco and/or its affiliates.
+      All rights reserved.
+...
+root@8675b64bad69:/#
+```
+If you run into any issues, run the minion in foreground with logging enabled:
+```
+salt-minion -l info
+```
+
 
 
 
