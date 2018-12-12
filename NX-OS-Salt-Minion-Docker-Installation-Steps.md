@@ -13,7 +13,8 @@ service docker start
 docker run --name salt-minion --hostname=<your switch name> --rm --volume "/tmp/nginx_local/nginx_1_be_nxapi.sock:/tmp/nginx_local/nginx_1_be_nxapi.sock:rw" -d ndelecro/nxos-onbox-salt-minion:v1
 docker exec -it salt-minion bash
 ```
-We're now in the Docker container. Verify that the salt-minion is here:
+### We're now in the Docker container
+Verify that the salt-minion is here:
 ```
 [root@switch ~]# salt-minion --version
 salt-minion 2018.3.0-n/a-e1347e7 (Oxygen)
